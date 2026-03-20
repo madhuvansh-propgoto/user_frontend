@@ -46,7 +46,7 @@ function UserForm({
 
     if (editingUser) {
       await axios.put(
-        `http://localhost:5000/users/${editingUser.uuid}`,
+        `http://localhost:5000/users/${editingUser.id}`,
         form
       );
     } else {

@@ -18,6 +18,7 @@ function App() {
     const res = await axios.get(
       `http://localhost:5000/users?page=${page}&limit=${limit}`
     );
+    // console.log("API RESPONSE:", res.data.users);
     setUsers(res.data.users);
     setTotalPages(res.data.totalPages);
     setCurrentPage(res.data.currentPage);
@@ -27,8 +28,8 @@ function App() {
     fetchUsers();
   }, []);
 
-  const deleteUser = async (uuid) => {
-    await axios.delete(`http://localhost:5000/users/${uuid}`);
+  const deleteUser = async (id) => {
+    await axios.delete(`http://localhost:5000/users/${id}`);
     fetchUsers(currentPage);
   };
 
